@@ -1,0 +1,66 @@
+=== Mutation 1: Tắt kiểm phạm vi số tuần lặp (2..12) ===
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (77.513667ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (1.052958ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (2.151875ms)
+✔ hai lịch liền kề đều được nhận (2.042792ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (2.643167ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (2.082584ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (2.437041ms)
+✔ hủy lịch không tồn tại trả 404 (0.573666ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 162.03625
+
+=== Mutation 2: Bỏ qua skipConflicts (không cho đặt các tuần còn trống) ===
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (76.465667ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (1.174875ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (1.968292ms)
+✔ hai lịch liền kề đều được nhận (1.803792ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (2.773541ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (1.423334ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (2.367166ms)
+✔ hủy lịch không tồn tại trả 404 (0.539584ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 158.604667
+
+=== Mutation 3: Sai hướng so sánh ngày khi hủy các buổi còn lại (date >= ? -> date <= ?) ===
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (77.100333ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (1.155834ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (1.93275ms)
+✔ hai lịch liền kề đều được nhận (1.743917ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (2.79075ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (1.328625ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (2.290541ms)
+✔ hủy lịch không tồn tại trả 404 (0.506125ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 158.385375
+

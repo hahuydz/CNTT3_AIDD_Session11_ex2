@@ -1,0 +1,140 @@
+=== Mutation 1: Tắt kiểm phạm vi số tuần lặp (2..12) (exit 1) ===
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (130.653958ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (1.86575ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (3.790417ms)
+✔ hai lịch liền kề đều được nhận (2.930125ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (4.338333ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (2.102458ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (2.957ms)
+✔ hủy lịch không tồn tại trả 404 (0.751625ms)
+✖ G1 (Mục 4.1): số tuần lặp ngoài khoảng 2..12 hoặc không nguyên thì trả 400 và không lưu (132.203291ms)
+✔ G2a (Mục 5.2): trùng một phần tuần và chọn skipConflicts=true thì chỉ đặt các tuần còn trống (7.347125ms)
+✔ G2b (Mục 5.3): trùng toàn bộ các tuần thì trả 409, không báo partialConflict và không lưu (5.37825ms)
+✔ G3 (Mục 5.6): hủy các buổi còn lại từ tuần 2 giữ nguyên tuần 1 và hủy tuần 2, tuần 3 (3.7345ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 11
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 224.620042
+
+✖ failing tests:
+
+test at tests/weekly-gaps.test.js:9:1
+✖ G1 (Mục 4.1): số tuần lặp ngoài khoảng 2..12 hoặc không nguyên thì trả 400 và không lưu (132.203291ms)
+  AssertionError [ERR_ASSERTION]: weeks=1 phải trả 400
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///Users/boizi/Desktop/Code/AI%20DRIVEN/Session%2011/homework-session-11-bank/ex04/app/tests/weekly-gaps.test.js:18:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+=== Mutation 2: Bỏ qua skipConflicts (không cho đặt các tuần còn trống) (exit 1) ===
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (134.069792ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (1.8195ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (4.468083ms)
+✔ hai lịch liền kề đều được nhận (5.329417ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (3.421917ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (1.792875ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (3.529208ms)
+✔ hủy lịch không tồn tại trả 404 (0.563459ms)
+✔ G1 (Mục 4.1): số tuần lặp ngoài khoảng 2..12 hoặc không nguyên thì trả 400 và không lưu (141.38625ms)
+✖ G2a (Mục 5.2): trùng một phần tuần và chọn skipConflicts=true thì chỉ đặt các tuần còn trống (4.695375ms)
+✔ G2b (Mục 5.3): trùng toàn bộ các tuần thì trả 409, không báo partialConflict và không lưu (4.964166ms)
+✔ G3 (Mục 5.6): hủy các buổi còn lại từ tuần 2 giữ nguyên tuần 1 và hủy tuần 2, tuần 3 (4.397625ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 11
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 237.051834
+
+✖ failing tests:
+
+test at tests/weekly-gaps.test.js:24:1
+✖ G2a (Mục 5.2): trùng một phần tuần và chọn skipConflicts=true thì chỉ đặt các tuần còn trống (4.695375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  409 !== 201
+  
+      at TestContext.<anonymous> (file:///Users/boizi/Desktop/Code/AI%20DRIVEN/Session%2011/homework-session-11-bank/ex04/app/tests/weekly-gaps.test.js:35:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 409,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+=== Mutation 3: Sai hướng so sánh ngày khi hủy các buổi còn lại (date >= ? -> date <= ?) (exit 1) ===
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (130.862292ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (1.943917ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (3.1275ms)
+✔ hai lịch liền kề đều được nhận (3.09775ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (4.204209ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (1.786083ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (3.627458ms)
+✔ hủy lịch không tồn tại trả 404 (0.772041ms)
+✔ G1 (Mục 4.1): số tuần lặp ngoài khoảng 2..12 hoặc không nguyên thì trả 400 và không lưu (137.14625ms)
+✔ G2a (Mục 5.2): trùng một phần tuần và chọn skipConflicts=true thì chỉ đặt các tuần còn trống (5.91075ms)
+✔ G2b (Mục 5.3): trùng toàn bộ các tuần thì trả 409, không báo partialConflict và không lưu (3.7105ms)
+✖ G3 (Mục 5.6): hủy các buổi còn lại từ tuần 2 giữ nguyên tuần 1 và hủy tuần 2, tuần 3 (4.366ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 11
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 225.535
+
+✖ failing tests:
+
+test at tests/weekly-gaps.test.js:65:1
+✖ G3 (Mục 5.6): hủy các buổi còn lại từ tuần 2 giữ nguyên tuần 1 và hủy tuần 2, tuần 3 (4.366ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'cancelled'
+  - 'booked'
+  
+      at TestContext.<anonymous> (file:///Users/boizi/Desktop/Code/AI%20DRIVEN/Session%2011/homework-session-11-bank/ex04/app/tests/weekly-gaps.test.js:83:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'cancelled',
+    expected: 'booked',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
